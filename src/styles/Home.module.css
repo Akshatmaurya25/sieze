@@ -1,5 +1,7 @@
 .container {
   padding: 0 2rem;
+  position: relative;
+  z-index: 1;
 }
 
 .main {
@@ -10,15 +12,20 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .footer {
   display: flex;
   flex: 1;
   padding: 2rem 0;
-  border-top: 1px solid #eaeaea;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   justify-content: center;
   align-items: center;
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .footer a {

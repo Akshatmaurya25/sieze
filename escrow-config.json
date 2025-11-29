@@ -1,0 +1,9 @@
+{
+  "escrowContractAddress": "0xd0da1a000c2c65809ee79b6e0a4bec01a943e8c8",
+  "deployedAt": "2025-11-27T13:30:11.517Z",
+  "deployedBy": "0xE81032A865Dd45BF39E8430f72b9FA8f2e2Cb030",
+  "network": "somnia-testnet",
+  "chainId": 50312,
+  "appWallet": "0xe81032a865dd45bf39e8430f72b9fa8f2e2cb030",
+  "resolverWallet": "0xe81032a865dd45bf39e8430f72b9fa8f2e2cb030"
+}

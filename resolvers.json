@@ -1,0 +1,8 @@
+{
+  "resolvers": [
+    "0xe81032a865dd45bf39e8430f72b9fa8f2e2cb030"
+  ],
+  "appWallet": "0xe81032a865dd45bf39e8430f72b9fa8f2e2cb030",
+  "appFeePercent": 1,
+  "resolverFeePercent": 1
+}
