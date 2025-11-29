@@ -6,6 +6,7 @@ import { useState } from 'react';
 import styles from '../styles/Home.module.css';
 import CreateMarketForm from '@/components/CreateMarketForm';
 import MarketList from '@/components/MarketList';
+import Logo from '@/components/Logo';
 
 const MarketsPage: NextPage = () => {
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -22,76 +23,52 @@ const MarketsPage: NextPage = () => {
           content="Browse all prediction markets on Seize"
           name="description"
         />
-        <link href="/favicon.ico" rel="icon" />
+        <link href="/fav.svg" rel="icon" type="image/svg+xml" />
       </Head>
 
-      <main className={styles.main} style={{ position: 'relative', zIndex: 1 }}>
-        {/* Top Nav Bar */}
-        <header style={{
-          position: 'sticky',
-          top: '20px',
-          zIndex: 50,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          background: 'rgba(30, 41, 59, 0.5)',
-          backdropFilter: 'blur(12px)',
-          borderRadius: '12px',
-          padding: '12px 24px',
-          maxWidth: '1200px',
-          margin: '0 auto 40px',
-          width: '100%',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'white', textDecoration: 'none' }}>
-              <svg width="24" height="24" viewBox="0 0 48 48" fill="currentColor" style={{ color: '#8B5CF6' }}>
-                <path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
-              </svg>
-              <h2 style={{ fontSize: '18px', fontWeight: '700', margin: 0 }}>Seize</h2>
-            </Link>
-            <nav style={{ display: 'flex', gap: '24px' }}>
-              <Link
-                href="/"
-                style={{
-                  color: 'rgba(255, 255, 255, 0.6)',
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  fontWeight: '500',
-                  transition: 'color 0.2s',
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'white'}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.6)'}
-              >
-                Home
-              </Link>
-              <span style={{ color: '#8B5CF6', fontSize: '14px', fontWeight: '600' }}>
-                Markets
-              </span>
-            </nav>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <button
-              onClick={() => setShowCreateModal(true)}
-              style={{
-                background: 'linear-gradient(to right, #00F5D4, #8B5CF6)',
-                color: 'white',
-                padding: '10px 20px',
-                border: 'none',
-                borderRadius: '8px',
-                fontSize: '14px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'opacity 0.2s',
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
-              onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
-            >
-              + Create Market
-            </button>
-            <ConnectButton />
-          </div>
-        </header>
+      {/* Navigation - Same as home page */}
+      <header
+        className="nav-header"
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 100,
+          display: "grid",
+          gridTemplateColumns: "1fr auto 1fr",
+          alignItems: "center",
+          padding: "16px 48px",
+          background: "rgba(10, 15, 30, 0.9)",
+          backdropFilter: "blur(20px)",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
+        }}
+      >
+        <div style={{ justifySelf: "start" }}>
+          <Logo size="md" showIcon={false} />
+        </div>
+        <nav className="nav-links" style={{ display: "flex", gap: "32px", justifySelf: "center" }}>
+          <span style={{ color: "#00F5D4", fontSize: "14px", fontWeight: "600" }}>
+            Markets
+          </span>
+          <Link
+            href="/#how-it-works"
+            style={{
+              color: "rgba(255,255,255,0.7)",
+              textDecoration: "none",
+              fontSize: "14px",
+              fontWeight: "500",
+            }}
+          >
+            How it Works
+          </Link>
+        </nav>
+        <div style={{ justifySelf: "end" }}>
+          <ConnectButton />
+        </div>
+      </header>
+
+      <main className={styles.main} style={{ position: 'relative', zIndex: 1, paddingTop: '80px' }}>
 
         {/* Page Header */}
         <div style={{

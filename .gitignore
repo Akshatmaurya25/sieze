@@ -19,6 +19,13 @@
 .DS_Store
 *.pem
 
+
+/.claude 
+./scripts
+
+docs
+
+
 # debug
 npm-debug.log*
 yarn-debug.log*

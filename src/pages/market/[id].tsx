@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import Logo from "@/components/Logo";
 import { getSomniaSDK } from "@/lib/somnia-client";
 import { marketSchema } from "@/lib/schemas";
 import { extractValue, formatDate, isMarketExpired } from "@/lib/market-utils";
@@ -334,141 +335,62 @@ export default function MarketPage() {
     >
       <Head>
         <title>{market.question} - Seize</title>
+        <link href="/fav.svg" rel="icon" type="image/svg+xml" />
       </Head>
 
-      {/* Header */}
+      {/* Navigation - Same as home page */}
       <header
+        className="nav-header"
         style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-          padding: "16px 80px",
-          position: "sticky",
+          position: "fixed",
           top: 0,
-          zIndex: 50,
-          background: "rgba(10, 15, 30, 0.8)",
-          backdropFilter: "blur(8px)",
+          left: 0,
+          right: 0,
+          zIndex: 100,
+          display: "grid",
+          gridTemplateColumns: "1fr auto 1fr",
+          alignItems: "center",
+          padding: "16px 48px",
+          background: "rgba(10, 15, 30, 0.9)",
+          backdropFilter: "blur(20px)",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ width: "32px", height: "32px" }}>
-            <svg
-              fill="none"
-              viewBox="0 0 32 32"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12.6667 25.3333C10.3721 25.3333 8.17203 24.631 6.33301 23.3213M19.3333 6.66667C21.6279 6.66667 23.828 7.36901 25.667 8.67867"
-                stroke="url(#paint0_linear)"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.5"
-              ></path>
-              <path
-                d="M6.33301 8.67867C8.17203 7.36901 10.3721 6.66667 12.6667 6.66667C16.2065 6.66667 19.4925 8.6599 21.333 11.638M25.667 23.3213C23.828 24.631 21.6279 25.3333 19.3333 25.3333C15.7935 25.3333 12.5075 23.3401 10.667 20.362"
-                stroke="url(#paint1_linear)"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.5"
-              ></path>
-              <defs>
-                <linearGradient
-                  id="paint0_linear"
-                  x1="19.3333"
-                  y1="6.66667"
-                  x2="25.8037"
-                  y2="8.70425"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#00FFFF"></stop>
-                  <stop offset="1" stopColor="#FF00FF"></stop>
-                </linearGradient>
-                <linearGradient
-                  id="paint1_linear"
-                  x1="10.667"
-                  y1="20.362"
-                  x2="25.8248"
-                  y2="23.2166"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#00FFFF"></stop>
-                  <stop offset="1" stopColor="#FF00FF"></stop>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <h2
-            style={{
-              color: "white",
-              fontSize: "20px",
-              fontWeight: "700",
-              margin: 0,
-            }}
-          >
-            Seize
-          </h2>
+        <div style={{ justifySelf: "start" }}>
+          <Logo size="md" showIcon={false} />
         </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "36px" }}>
+        <nav className="nav-links" style={{ display: "flex", gap: "32px", justifySelf: "center" }}>
           <Link
-            href="/"
+            href="/markets"
             style={{
-              color: "rgba(255, 255, 255, 0.8)",
+              color: "rgba(255,255,255,0.7)",
               textDecoration: "none",
               fontSize: "14px",
               fontWeight: "500",
-              transition: "color 0.2s",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "white")}
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = "rgba(255, 255, 255, 0.8)")
-            }
           >
             Markets
           </Link>
-          <a
-            href="#"
+          <Link
+            href="/#how-it-works"
             style={{
-              color: "rgba(255, 255, 255, 0.8)",
+              color: "rgba(255,255,255,0.7)",
               textDecoration: "none",
               fontSize: "14px",
               fontWeight: "500",
-              transition: "color 0.2s",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "white")}
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = "rgba(255, 255, 255, 0.8)")
-            }
           >
-            Portfolio
-          </a>
-          <a
-            href="#"
-            style={{
-              color: "rgba(255, 255, 255, 0.8)",
-              textDecoration: "none",
-              fontSize: "14px",
-              fontWeight: "500",
-              transition: "color 0.2s",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "white")}
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = "rgba(255, 255, 255, 0.8)")
-            }
-          >
-            Leaderboard
-          </a>
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            How it Works
+          </Link>
+        </nav>
+        <div style={{ justifySelf: "end" }}>
           <ConnectButton />
         </div>
       </header>
 
       {/* Main Content */}
       <main
-        style={{ padding: "20px 80px", maxWidth: "1440px", margin: "0 auto" }}
+        style={{ padding: "100px 80px 20px", maxWidth: "1440px", margin: "0 auto" }}
       >
         {/* Market Header */}
         <section

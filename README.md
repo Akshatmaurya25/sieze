@@ -1,10 +1,10 @@
 # Seize
 
-  Seize the Future
+Seize the Future
 
 **Seize** is a decentralized prediction market platform built on Somnia Testnet that allows users to create markets, place bets on outcomes, and earn rewards when they predict correctly. The platform combines on-chain escrow contracts with Somnia Data Streams (SDS) for real-time market data and transparent record-keeping.
 
-**Live Demo:** TBD
+**Live Demo:** [Live Link](https://seize-my25rqfvm-akshat-mauryas-projects.vercel.app/)
 **Built for:** Somnia Hackathon 2025
 
 ---
